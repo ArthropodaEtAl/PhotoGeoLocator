@@ -1,0 +1,17 @@
+[project]
+name = "photogeolocator"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "argparse>=1.4.0",
+    "exif>=1.6.1",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "piexif>=1.1.3",
+    "tkinterdnd2>=0.7.0",
+    "tzlocal>=5.4.5",
+]
+
+[tool.uv]
+# uv-managed Pythons bundle their own Tk/libX11, which crashes tkinterdnd2 (xcb assertion)
+python-preference = "only-system"
