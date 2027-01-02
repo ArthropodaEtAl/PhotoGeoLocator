@@ -80,7 +80,8 @@ def extract_points(filepath) -> pd.DataFrame:
         point_list.append([time, dt, ts, lat, lon])
 
     points_df = pd.DataFrame(point_list, columns=header)
-    return points_df
+    # Separate tracks can appear out of time order; np.interp needs sorted samples.
+    return points_df.sort_values("Timestamp", kind="stable", ignore_index=True)
 
 
 def deg_to_dms(deg):
